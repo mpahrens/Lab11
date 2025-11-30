@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NightRide Shuttle Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Decorative hero background with insufficient alt context -->
+  <div class="hero">
+    <!-- Intentionally vague alt text (screen reader won't get context) -->
+    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1000&q=60" alt="image" class="hero-img" />
+    <h1 class="hero-title">Book your ride now!</h1>
+    <a href="#" class="help-icon" tabindex="2" title="?">?</a>
+  </div>
+
+  <!-- Issue Report Modal (intentionally minimal / inaccessible) -->
+  <div id="modalOverlay" class="modal-overlay" style="display:none;"></div>
+  <div id="issueModal" class="modal" style="display:none;">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <span class="modal-title">Report an Issue</span>
+        <button type="button" class="modal-close" id="modalCloseBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="issueForm" autocomplete="off" novalidate>
+          <div class="modal-field">
+            <input type="text" placeholder="Issue title..." />
+          </div>
+          <div class="modal-field">
+            <textarea placeholder="Describe what happened..." rows="4"></textarea>
+          </div>
+          <div class="modal-field">
+            <select>
+              <option value="" disabled selected>Severity...</option>
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+          </div>
+          <div class="modal-actions">
+            <div class="modal-submit-btn">Send Report</div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form container (unlabeled inputs rely solely on placeholders) -->
+  <main class="form-wrapper">
+    <form id="rideForm" autocomplete="off" novalidate>
+      <div class="field-group">
+        <input type="text" id="pickup" placeholder="Pickup location..." />
+        <div class="status-circles">
+          <div class="circle red"></div>
+          <div class="circle yellow"></div>
+          <div class="circle green"></div>
+        </div>
+      </div>
+      <div class="field-group">
+        <input type="text" id="destination" placeholder="Destination..." />
+      </div>
+
+      <div class="countdown" id="countdown">15 seconds left to finish your booking</div>
+
+      <div class="terms">
+        <label class="terms-label">
+          <input type="checkbox" id="termsChk" /> I accept the terms (<a href="https://example.com/terms" target="_blank">click here</a>)
+        </label>
+      </div>
+
+      <!-- Custom button div (not keyboard focusable, appears dynamically) -->
+      <div id="requestRideBtn" class="request-btn" style="display:none;">Request ride</div>
+    </form>
+  </main>
+
+  <!-- Footer links (tab order issue: early tabindex) -->
+  <footer class="site-footer">
+    <nav class="footer-nav">
+      <a href="#contact" tabindex="1">Contact us</a>
+      <a href="#privacy" tabindex="1">Privacy</a>
+      <a href="#accessibility" tabindex="1">Accessibility</a>
+    </nav>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
